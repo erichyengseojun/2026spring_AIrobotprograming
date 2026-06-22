@@ -1,0 +1,109 @@
+# =============================================================
+#  PinkyPro 과수원 미션 - 현장 조정용 설정 파일
+# =============================================================
+
+camera:
+  width: 640
+  height: 480
+  marker_detect_scale: 0.5
+  fps_target: 15
+  calib_file: "calib.npz"
+
+marker:
+  dictionary: "DICT_5X5_100"
+  size_m: 0.05
+  detect_every_n_frames: 2
+  confirm_streak: 3
+  roi_top_ratio: 0.0
+  roi_bottom_ratio: 1.0
+  approach_distance_m: 0.30
+  approach_pixel_ratio: 0.05
+  recent_ttl_s: 0.5
+  
+
+  ids:
+    start_branch:    0
+    orchard_a:       1
+    crossroad_b:     2
+    orchard_b:       3
+    crossroad_c:     4
+    orchard_c:       5
+    crossroad_unl:   6
+    unloading:       7
+
+linetrace:
+  threshold: 1500
+  base_speed: 30
+  turn_speed_diff: 25
+  hard_turn_speed: 35
+  search_speed: 18
+  search_timeout_s: 30.0
+
+  dual_gate_enabled: true
+  dual_gate_timeout_s: 20.0
+
+  crossroad_streak: 4
+  branch_streak:    4
+
+  slow_scale_after_marker: 1
+
+  brake_pulse_s: 0.0
+
+turning:
+  in_place_speed: 35
+  turn_90_duration_s: 0.5
+  turn_180_duration_s: 1.5
+  post_turn_forward_s: 0.5
+
+mission:
+  stop_before_count_s: 1.0
+  approach_forward_s: 0.0
+  apple_count_subtract: 1
+
+  branch_back_s: 0.0
+
+yolo:
+  model_path: "models/best.pt"
+  backend: "ultralytics"
+  conf_threshold: 0.1
+  iou_threshold: 0.1
+  imgsz: 320
+  class_id: 1
+  class_name: "apple"
+  vote_frames: 1
+  vote_interval_s: 0.2
+  draw_boxes: true
+  save_dir: "logs"
+  draw_boxes: true              
+  save_all_vote_frames: true    
+  save_dir: "logs/apples"      
+  debug_clear_on_start: false   
+
+sequence:
+  - marker: 0
+    action: "turn_right"
+  - marker: 1
+    action: "count_apples"
+    label: "A"
+  - marker: 2
+    action: "turn_left"
+  - marker: 3
+    action: "count_apples"
+    label: "B"
+  - marker: 4
+    action: "turn_right"
+  - marker: 5
+    action: "count_apples"
+    label: "C"
+  - marker: 6
+    action: "turn_left"
+  - marker: 7
+    action: "unload"
+  - marker: -1
+    action: "follow_to_end"
+
+log:
+  level: "INFO"
+  print_marker_ids: true
+  save_state_log: true
+  state_log_path: "logs/mission_log.txt"

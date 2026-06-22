@@ -1,0 +1,11 @@
+# 요청: 양력 날짜
+int32 solar_year
+int32 solar_month
+int32 solar_day
+---
+# 응답: 음력 날짜 + 윤달 여부
+int32 lunar_year
+int32 lunar_month
+int32 lunar_day
+bool is_leap_month
+string result_message

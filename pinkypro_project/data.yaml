@@ -1,0 +1,14 @@
+# data.yaml - YOLOv8 학습용 데이터셋 정의
+# 이 파일은 dataset/ 폴더 안에 둡니다.
+
+# 데이터 경로 (이 yaml 기준의 상대 경로 또는 절대 경로)
+path: ./dataset           # 데이터셋 루트
+train: images/train       # path 아래의 학습 이미지 폴더
+val: images/val           # path 아래의 검증 이미지 폴더
+# test: images/test       # (선택) 테스트셋
+
+# 클래스 정의
+nc: 1                     # 클래스 개수 (사과 1종이면 1)
+names:
+  0: apple                # class_id 0 = "apple"
+                          # config.yaml의 yolo.class_id와 일치해야 함

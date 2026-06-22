@@ -1,0 +1,16 @@
+# 목표: 변환할 기간 (시작일 ~ 종료일)
+int32 start_year
+int32 start_month
+int32 start_day
+int32 end_year
+int32 end_month
+int32 end_day
+---
+# 결과: 총 변환 건수 + 결과 문자열
+int32 total_converted
+string summary
+---
+# 피드백: 현재 진행 상황
+int32 current_count
+int32 total_count
+string current_date

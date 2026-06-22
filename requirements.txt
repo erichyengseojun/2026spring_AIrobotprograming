@@ -1,0 +1,23 @@
+# ===== 최종 프로젝트 실행에 필요한 라이브러리 =====
+# 로봇(라파이5)과 학습용 PC 모두에 설치
+
+# 컴퓨터 비전
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+
+# 설정 파일
+PyYAML>=6.0
+
+# YOLO (학습 + 추론용 PC)
+ultralytics>=8.1.0
+
+# YOLO 추론 전용 (라파이5에서 가벼움)
+onnx>=1.15.0
+onnxsim>=0.4.0
+onnxruntime>=1.16.0
+
+# ===== 참고 =====
+# PinkyPro 자체 SDK인 `pinkylib`은 pip로 설치되지 않습니다.
+# PinkLab 공식 깃허브 안내를 따라 로봇 내부에서 설치하세요:
+#   https://github.com/pinklab-art/pinky_pro
